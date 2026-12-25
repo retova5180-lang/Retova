@@ -481,9 +481,36 @@ function avatarMarkup(user, extra = "") {
   }
 
   async function openStreakCenter(tab="list") {
-    closeDialog("profileMenuDialog"); closeDialog("activityDialog"); openDialog("streakDialog"); selectStreakTab(tab);
+    closeDialog("profileMenuDialog");
+    closeDialog("activityDialog");
+    $(".stories-section")?.classList.add("hidden");
+    $(".feed-section")?.classList.add("hidden");
+    $("#createPost")?.classList.add("hidden");
+    $("#streakPage")?.classList.remove("hidden");
+    $("#navHome")?.classList.remove("active");
+    $("#navHome")?.removeAttribute("aria-current");
+    $("#navStreak")?.classList.add("active");
+    $("#navStreak")?.setAttribute("aria-current", "page");
+    history.replaceState(null, "", window.location.pathname + window.location.search + "#streaks");
+    window.scrollTo(0, 0);
+    selectStreakTab(tab);
     await Promise.allSettled([loadStreaks(),loadRecoveries()]);
   }
+
+  function closeStreakPage() {
+    $("#streakPage")?.classList.add("hidden");
+    $(".stories-section")?.classList.remove("hidden");
+    $(".feed-section")?.classList.remove("hidden");
+    $("#createPost")?.classList.remove("hidden");
+    $("#navStreak")?.classList.remove("active");
+    $("#navStreak")?.removeAttribute("aria-current");
+    $("#navHome")?.classList.add("active");
+    $("#navHome")?.setAttribute("aria-current", "page");
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+    window.scrollTo(0, 0);
+  }
+
+  $("#closeStreakPage")?.addEventListener("click", closeStreakPage);
 
   $("#streaksListContainer").addEventListener("click", async event => {
     const button=event.target.closest("[data-request-recovery]"); if(!button)return;
@@ -1952,7 +1979,6 @@ function avatarMarkup(user, extra = "") {
       const results = await Promise.allSettled([loadFeed(), loadStories(), loadNotifications()]);
       if (window.location.hash === "#streaks") {
         await openStreakCenter("list");
-        history.replaceState(null, "", window.location.pathname + window.location.search);
       }
       client.channel("ars-notifications-"+currentUser.id).on("postgres_changes", { event:"*", schema:"public", table:"notifications", filter:"user_id=eq."+currentUser.id }, () => { loadNotifications(); if ($("#activityDialog")?.open) openActivity(); }).subscribe();
       results.forEach((result, index) => {
