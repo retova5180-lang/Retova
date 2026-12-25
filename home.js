@@ -421,6 +421,7 @@ function avatarMarkup(user, extra = "") {
       const button = document.querySelector('[data-streak-tab="'+name+'"]');
       const view = $("#streakView"+name[0].toUpperCase()+name.slice(1));
       button?.classList.toggle("active", name === tab);
+      button?.setAttribute("aria-selected", String(name === tab));
       view?.classList.toggle("hidden", name !== tab);
     });
   }
