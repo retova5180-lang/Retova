@@ -79,6 +79,31 @@
           <div class="empty-state">Loading your feed…</div>
         </div>
       </section>
+    <section id="streakPage" class="streak-page hidden" aria-labelledby="streakPageTitle">
+      <header class="streak-page-header">
+        <button type="button" class="streak-back-btn" id="closeStreakPage" aria-label="Back to Home">←</button>
+        <div class="streak-page-title">
+          <span class="streak-page-flame" aria-hidden="true">♨</span>
+          <div><h1 id="streakPageTitle">Streaks</h1><p>MUTUAL DAILY INTERACTIONS</p></div>
+        </div>
+      </header>
+      <div class="streak-page-intro">
+        <div class="streak-intro-flame" aria-hidden="true">🔥</div>
+        <div><strong>Keep your connection alive</strong><p>Interact with each other every day to keep your Streak going. Your activity window is 24 hours.</p></div>
+      </div>
+      <div class="streak-tabs" role="tablist" aria-label="Streak sections">
+        <button type="button" class="streak-tab-btn active" data-streak-tab="list" role="tab" aria-selected="true">Active</button>
+        <button type="button" class="streak-tab-btn" data-streak-tab="restores" role="tab" aria-selected="false">Recoveries <span id="restoresBadge" class="tab-badge hidden">0</span></button>
+        <button type="button" class="streak-tab-btn" data-streak-tab="invite" role="tab" aria-selected="false">Invite</button>
+      </div>
+      <section class="streak-tab-view" id="streakViewList" role="tabpanel"><div id="streaksListContainer" class="streaks-list"><p class="muted">Loading Streaks…</p></div></section>
+      <section class="streak-tab-view hidden" id="streakViewRestores" role="tabpanel"><div id="restoresListContainer" class="streaks-list"><p class="muted">Loading recovery requests…</p></div></section>
+      <section class="streak-tab-view hidden" id="streakViewInvite" role="tabpanel">
+        <div class="streak-invite-panel"><div class="streak-invite-icon">＋</div><h2>Start a Streak together</h2><p>Enter your friend's ARS username to send an invitation.</p>
+          <form id="streakInviteForm" class="dialog-form"><input type="text" id="streakUsername" placeholder="Friend's @username" required autocomplete="off"><button class="primary-btn" type="submit">Send Streak invite</button><p id="streakMessage" class="form-message" aria-live="polite"></p></form>
+        </div>
+      </section>
+    </section>
     </main>
 
     <!-- Floating Action Button (+) matching reference position (bottom right) -->
@@ -391,31 +416,7 @@
     </dialog>
 
 
-    <section id="streakPage" class="streak-page hidden" aria-labelledby="streakPageTitle">
-      <header class="streak-page-header">
-        <button type="button" class="streak-back-btn" id="closeStreakPage" aria-label="Back to Home">←</button>
-        <div class="streak-page-title">
-          <span class="streak-page-flame" aria-hidden="true">♨</span>
-          <div><h1 id="streakPageTitle">Streaks</h1><p>MUTUAL DAILY INTERACTIONS</p></div>
-        </div>
-      </header>
-      <div class="streak-page-intro">
-        <div class="streak-intro-flame" aria-hidden="true">🔥</div>
-        <div><strong>Keep your connection alive</strong><p>Interact with each other every day to keep your Streak going. Your activity window is 24 hours.</p></div>
-      </div>
-      <div class="streak-tabs" role="tablist" aria-label="Streak sections">
-        <button type="button" class="streak-tab-btn active" data-streak-tab="list" role="tab" aria-selected="true">Active</button>
-        <button type="button" class="streak-tab-btn" data-streak-tab="restores" role="tab" aria-selected="false">Recoveries <span id="restoresBadge" class="tab-badge hidden">0</span></button>
-        <button type="button" class="streak-tab-btn" data-streak-tab="invite" role="tab" aria-selected="false">Invite</button>
-      </div>
-      <section class="streak-tab-view" id="streakViewList" role="tabpanel"><div id="streaksListContainer" class="streaks-list"><p class="muted">Loading Streaks…</p></div></section>
-      <section class="streak-tab-view hidden" id="streakViewRestores" role="tabpanel"><div id="restoresListContainer" class="streaks-list"><p class="muted">Loading recovery requests…</p></div></section>
-      <section class="streak-tab-view hidden" id="streakViewInvite" role="tabpanel">
-        <div class="streak-invite-panel"><div class="streak-invite-icon">＋</div><h2>Start a Streak together</h2><p>Enter your friend's ARS username to send an invitation.</p>
-          <form id="streakInviteForm" class="dialog-form"><input type="text" id="streakUsername" placeholder="Friend's @username" required autocomplete="off"><button class="primary-btn" type="submit">Send Streak invite</button><p id="streakMessage" class="form-message" aria-live="polite"></p></form>
-        </div>
-      </section>
-    </section>
+
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
