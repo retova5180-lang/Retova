@@ -1873,7 +1873,10 @@ function avatarMarkup(user, extra = "") {
     event.preventDefault();
     window.location.href = "notifications.html";
   });
-  $("#navStreak")?.addEventListener("click", () => openStreakCenter("list"));
+  $("#navStreak")?.addEventListener("click", event => {
+    event.preventDefault();
+    openStreakCenter("list");
+  });
 
   $("#streakInviteForm").addEventListener("submit", async event => {
     event.preventDefault();
@@ -1947,6 +1950,10 @@ function avatarMarkup(user, extra = "") {
       setProfileHeader();
       restoreActiveChallenge();
       const results = await Promise.allSettled([loadFeed(), loadStories(), loadNotifications()]);
+      if (window.location.hash === "#streaks") {
+        await openStreakCenter("list");
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
       client.channel("ars-notifications-"+currentUser.id).on("postgres_changes", { event:"*", schema:"public", table:"notifications", filter:"user_id=eq."+currentUser.id }, () => { loadNotifications(); if ($("#activityDialog")?.open) openActivity(); }).subscribe();
       results.forEach((result, index) => {
         if (result.status === "rejected") console.error("Home section failed:", index, result.reason);
