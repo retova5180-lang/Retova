@@ -391,15 +391,31 @@
     </dialog>
 
 
-    <dialog id="streakDialog" class="modal">
-      <div class="modal-card streak-modal-card">
-        <div class="modal-heading"><div><h2>Streaks <svg viewBox="0 0 24 24" width="14" height="14" fill="#a855f7" style="vertical-align:middle;margin-right:4px;"><path d="M12 23c4.97 0 9-4.03 9-9 0-4.63-3.23-7.98-6.13-10.49-.63-.55-1.58-.1-1.6 0-.25 3.01-1.89 4.31-3.27 5.49C8.35 10.42 7 11.58 7 14c0 4.97 4.03 9 5 9z"/></svg></h2><span class="eyebrow">MUTUAL DAILY INTERACTIONS</span></div><button type="button" class="close-btn" data-close="streakDialog" aria-label="Close">×</button></div>
-        <div class="streak-tabs"><button type="button" class="streak-tab-btn active" data-streak-tab="list">Active</button><button type="button" class="streak-tab-btn" data-streak-tab="restores">Recoveries <span id="restoresBadge" class="tab-badge hidden">0</span></button><button type="button" class="streak-tab-btn" data-streak-tab="invite">Invite</button></div>
-        <section class="streak-tab-view" id="streakViewList"><div id="streaksListContainer" class="streaks-list"><p class="muted">Loading Streaks…</p></div></section>
-        <section class="streak-tab-view hidden" id="streakViewRestores"><div id="restoresListContainer" class="streaks-list"><p class="muted">Loading recovery requests…</p></div></section>
-        <section class="streak-tab-view hidden" id="streakViewInvite"><p class="modal-copy">Interact with each other daily to keep your Streak alive. The activity window is 24 hours.</p><form id="streakInviteForm" class="dialog-form"><input type="text" id="streakUsername" placeholder="Friend's @username" required autocomplete="off"><button class="primary-btn" type="submit">Send Streak invite</button><p id="streakMessage" class="form-message" aria-live="polite"></p></form></section>
+    <section id="streakPage" class="streak-page hidden" aria-labelledby="streakPageTitle">
+      <header class="streak-page-header">
+        <button type="button" class="streak-back-btn" id="closeStreakPage" aria-label="Back to Home">←</button>
+        <div class="streak-page-title">
+          <span class="streak-page-flame" aria-hidden="true">♨</span>
+          <div><h1 id="streakPageTitle">Streaks</h1><p>MUTUAL DAILY INTERACTIONS</p></div>
+        </div>
+      </header>
+      <div class="streak-page-intro">
+        <div class="streak-intro-flame" aria-hidden="true">🔥</div>
+        <div><strong>Keep your connection alive</strong><p>Interact with each other every day to keep your Streak going. Your activity window is 24 hours.</p></div>
       </div>
-    </dialog>
+      <div class="streak-tabs" role="tablist" aria-label="Streak sections">
+        <button type="button" class="streak-tab-btn active" data-streak-tab="list" role="tab" aria-selected="true">Active</button>
+        <button type="button" class="streak-tab-btn" data-streak-tab="restores" role="tab" aria-selected="false">Recoveries <span id="restoresBadge" class="tab-badge hidden">0</span></button>
+        <button type="button" class="streak-tab-btn" data-streak-tab="invite" role="tab" aria-selected="false">Invite</button>
+      </div>
+      <section class="streak-tab-view" id="streakViewList" role="tabpanel"><div id="streaksListContainer" class="streaks-list"><p class="muted">Loading Streaks…</p></div></section>
+      <section class="streak-tab-view hidden" id="streakViewRestores" role="tabpanel"><div id="restoresListContainer" class="streaks-list"><p class="muted">Loading recovery requests…</p></div></section>
+      <section class="streak-tab-view hidden" id="streakViewInvite" role="tabpanel">
+        <div class="streak-invite-panel"><div class="streak-invite-icon">＋</div><h2>Start a Streak together</h2><p>Enter your friend's ARS username to send an invitation.</p>
+          <form id="streakInviteForm" class="dialog-form"><input type="text" id="streakUsername" placeholder="Friend's @username" required autocomplete="off"><button class="primary-btn" type="submit">Send Streak invite</button><p id="streakMessage" class="form-message" aria-live="polite"></p></form>
+        </div>
+      </section>
+    </section>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
